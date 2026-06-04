@@ -36,6 +36,28 @@ The script sets `AI_CRYPTO_SIGNALS_PATH` and starts:
 python -m freqtrade trade --config .\ai_crypto_bridge\ai_crypto_dryrun.example.json --strategy-path .\ai_crypto_bridge\strategies --strategy AiCryptoExternalSignalStrategy
 ```
 
+## Web UI
+
+The dry-run config starts the local Freqtrade UI/API at:
+
+```text
+http://127.0.0.1:8080
+```
+
+Local login:
+
+```text
+Username: arjan
+Password: ai_crypto_dryrun
+```
+
+If the browser shows `Freqtrade UI not installed`, run this once and restart the
+bot:
+
+```powershell
+.\.venv\Scripts\python.exe -m freqtrade install-ui
+```
+
 ## Safety
 
 - The config has `"dry_run": true`.
@@ -45,4 +67,3 @@ python -m freqtrade trade --config .\ai_crypto_bridge\ai_crypto_dryrun.example.j
 - This checkout currently has no built-in BloFin exchange implementation. The
   example config uses Bybit futures as an execution simulator. Real BloFin
   execution needs separate exchange support or a custom executor.
-

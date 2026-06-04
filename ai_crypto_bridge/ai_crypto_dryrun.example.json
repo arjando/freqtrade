@@ -66,11 +66,11 @@
     "chat_id": ""
   },
   "api_server": {
-    "enabled": false,
+    "enabled": true,
     "listen_ip_address": "127.0.0.1",
     "listen_port": 8080,
-    "username": "",
-    "password": "",
+    "username": "arjan",
+    "password": "ai_crypto_dryrun",
     "jwt_secret_key": "ai_crypto_dryrun_local_only_secret_0001"
   },
   "bot_name": "ai_crypto_scanner_dryrun",
