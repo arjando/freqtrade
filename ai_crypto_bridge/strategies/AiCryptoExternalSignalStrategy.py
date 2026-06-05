@@ -46,7 +46,7 @@ class AiCryptoExternalSignalStrategy(IStrategy):
             return dataframe
 
         pair = metadata.get("pair", "")
-        signals = [signal for signal in self._signals if signal.get("freqtrade_pair") == pair]
+        signals = [signal for signal in self._signals if self._pair_matches(signal, pair)]
         if not signals:
             return dataframe
 
@@ -169,7 +169,7 @@ class AiCryptoExternalSignalStrategy(IStrategy):
         current = self._utc_timestamp(current_time)
         candidates = []
         for signal in self._signals:
-            if signal.get("freqtrade_pair") != pair or signal.get("side") != side:
+            if not self._pair_matches(signal, pair) or signal.get("side") != side:
                 continue
             entry_time = pd.to_datetime(signal.get("entry_time"), utc=True, errors="coerce")
             if pd.isna(entry_time):
@@ -189,6 +189,20 @@ class AiCryptoExternalSignalStrategy(IStrategy):
                     return signal
         return self._signal_for_entry(pair, trade.open_date_utc, side, None)
 
+    def _pair_matches(self, signal: dict[str, Any], pair: str) -> bool:
+        signal_pair = str(signal.get("freqtrade_pair", ""))
+        if signal_pair == pair:
+            return True
+        if os.environ.get("AI_CRYPTO_KRAKEN_FUTURES_PAIR_MAP", "").lower() not in {"1", "true", "yes"}:
+            return False
+        return self._kraken_futures_pair(signal_pair) == pair
+
+    @staticmethod
+    def _kraken_futures_pair(pair: str) -> str:
+        if pair.endswith("/USDT:USDT"):
+            return pair.replace("/USDT:USDT", "/USD:USD")
+        return pair
+
     @staticmethod
     def _utc_timestamp(value: Any) -> pd.Timestamp:
         timestamp = pd.Timestamp(value)
@@ -202,4 +216,3 @@ class AiCryptoExternalSignalStrategy(IStrategy):
             return float(value)
         except (TypeError, ValueError):
             return default
-

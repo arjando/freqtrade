@@ -1,0 +1,89 @@
+{
+  "$schema": "https://schema.freqtrade.io/schema.json",
+  "dry_run": true,
+  "dry_run_wallet": 1000,
+  "trading_mode": "futures",
+  "margin_mode": "isolated",
+  "stake_currency": "USD",
+  "stake_amount": "unlimited",
+  "tradable_balance_ratio": 0.99,
+  "max_open_trades": 10,
+  "timeframe": "15m",
+  "cancel_open_orders_on_exit": true,
+  "unfilledtimeout": {
+    "entry": 10,
+    "exit": 10,
+    "unit": "minutes"
+  },
+  "order_types": {
+    "entry": "market",
+    "exit": "market",
+    "stoploss": "market",
+    "stoploss_on_exchange": false
+  },
+  "entry_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1,
+    "price_last_balance": 0.0,
+    "check_depth_of_market": {
+      "enabled": false,
+      "bids_to_ask_delta": 1
+    }
+  },
+  "exit_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1,
+    "price_last_balance": 0.0
+  },
+  "exchange": {
+    "name": "krakenfutures",
+    "key": "",
+    "secret": "",
+    "ccxt_config": {
+      "enableRateLimit": true,
+      "rateLimit": 1000
+    },
+    "ccxt_async_config": {
+      "enableRateLimit": true,
+      "rateLimit": 1000
+    },
+    "pair_whitelist": [],
+    "pair_blacklist": []
+  },
+  "pairlists": [
+    {
+      "method": "RemotePairList",
+      "mode": "whitelist",
+      "pairlist_url": "http://127.0.0.1:8765/freqtrade/pairlist?exchange=kraken&max=15",
+      "number_assets": 15,
+      "refresh_period": 900,
+      "keep_pairlist_on_failure": true,
+      "read_timeout": 10,
+      "save_to_file": "user_data/ai_crypto_kraken_remote_pairlist.cache.json"
+    }
+  ],
+  "telegram": {
+    "enabled": false,
+    "token": "",
+    "chat_id": ""
+  },
+  "api_server": {
+    "enabled": true,
+    "listen_ip_address": "127.0.0.1",
+    "listen_port": 8081,
+    "username": "arjan",
+    "password": "ai_crypto_dryrun",
+    "jwt_secret_key": "ai_crypto_kraken_remote_pairlist_local_only_0001"
+  },
+  "bot_name": "ai_crypto_kraken_remote_pairlist_dryrun",
+  "db_url": "sqlite:///ai_crypto_bridge/tradesv3.kraken_remote.dryrun.sqlite",
+  "initial_state": "running",
+  "force_entry_enable": false,
+  "strategy": "AiCryptoExternalSignalStrategy",
+  "strategy_path": "ai_crypto_bridge/strategies",
+  "internals": {
+    "process_throttle_secs": 5
+  }
+}

@@ -36,6 +36,36 @@ The script sets `AI_CRYPTO_SIGNALS_PATH` and starts:
 python -m freqtrade trade --config .\ai_crypto_bridge\ai_crypto_dryrun.example.json --strategy-path .\ai_crypto_bridge\strategies --strategy AiCryptoExternalSignalStrategy
 ```
 
+## Start Kraken RemotePairList Dry-Run
+
+Use this when the scanner dashboard is running on `http://127.0.0.1:8765`.
+Freqtrade will read the Kraken Futures pairlist from:
+
+```text
+http://127.0.0.1:8765/freqtrade/pairlist?exchange=kraken&max=15
+```
+
+Start it from this Freqtrade checkout:
+
+```powershell
+.\scripts\start_ai_crypto_kraken_remote_pairlist.ps1
+```
+
+This uses:
+
+```text
+ai_crypto_bridge\ai_crypto_kraken_remote_pairlist.dryrun.json
+```
+
+It runs on a separate local UI/API port:
+
+```text
+http://127.0.0.1:8081
+```
+
+Kraken Futures pairs are USD-settled, so this config uses pairs like
+`BTC/USD:USD` and stake currency `USD`.
+
 ## Web UI
 
 The dry-run config starts the local Freqtrade UI/API at:
